@@ -97,10 +97,10 @@ async function askDocument() {
         formData.append("file", file);
         formData.append("question", question);
 
-        const response = await fetch("http://127.0.0.1:8000/ask-document", {
-            method: "POST",
-            body: formData
-        });
+        const response = await fetch("https://devassist-ai-k6ij.onrender.com/ask-document", {
+    method: "POST",
+    body: formData
+});
 
         const data = await response.json();
 
@@ -162,7 +162,7 @@ async function generateTests() {
     resultBox.innerHTML = "<p>Generating AI test cases... Please wait.</p>";
 
     try {
-        const response = await fetch("http://127.0.0.1:8000/generate-tests", {
+        const response = await fetch("https://devassist-ai-k6ij.onrender.com/generate-tests", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
@@ -1056,7 +1056,7 @@ async function reviewCode() {
 
     try {
 
-        const response = await fetch("http://127.0.0.1:8000/review-code", {
+        const response = await fetch("https://devassist-ai-k6ij.onrender.com/review-code", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
