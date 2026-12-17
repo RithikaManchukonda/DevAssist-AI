@@ -1,0 +1,572 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DevAssist AI</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- =====================================
+     1. LOGIN AND SIGNUP PAGE
+===================================== -->
+
+<div id="authPage" class="auth-page">
+
+    <div class="auth-box">
+
+        <div class="logo">
+            <span class="logo-icon">D</span>
+            <h2>DevAssist <span>AI</span></h2>
+        </div>
+
+        <h1 id="authTitle">Welcome Back!</h1>
+
+        <p id="authSubtitle">
+            Login to access your AI developer workspace.
+        </p>
+
+
+        <!-- LOGIN FORM -->
+
+        <form id="loginForm">
+
+            <input
+                type="email"
+                id="loginEmail"
+                placeholder="Email Address"
+                autocomplete="email"
+                required
+            >
+
+            <input
+                type="password"
+                id="loginPassword"
+                placeholder="Password"
+                autocomplete="current-password"
+                required
+            >
+            <p class="forgot-password">
+    <a href="#" id="forgotPasswordBtn">Forgot Password?</a>
+</p>
+
+            <button type="submit">
+                Login
+            </button>
+
+        </form>
+
+
+        <!-- SIGNUP FORM -->
+
+        <form id="signupForm" style="display:none;">
+
+            <input
+                type="text"
+                id="signupName"
+                placeholder="Full Name"
+                autocomplete="name"
+                required
+            >
+
+            <input
+                type="email"
+                id="signupEmail"
+                placeholder="Email Address"
+                autocomplete="email"
+                required
+            >
+
+            <input
+                type="password"
+                id="signupPassword"
+                placeholder="Create Password"
+                autocomplete="new-password"
+                required
+            >
+
+            <input
+                type="password"
+                id="confirmPassword"
+                placeholder="Confirm Password"
+                autocomplete="new-password"
+                required
+            >
+
+            <button type="submit">
+                Create Account
+            </button>
+
+        </form>
+
+
+        <!-- GOOGLE LOGIN -->
+
+        <div class="auth-divider">
+            <span>OR</span>
+        </div>
+
+        <button
+            type="button"
+            id="googleLoginBtn"
+            class="google-login-btn"
+        >
+            <img
+                src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
+                alt="Google"
+            >
+
+            Continue with Google
+        </button>
+
+
+        <!-- SWITCH LOGIN / SIGNUP -->
+
+        <p id="authSwitch">
+
+            Don't have an account?
+
+            <a
+                href="#"
+                onclick="switchAuth('signup'); return false;"
+            >
+                Sign Up
+            </a>
+
+        </p>
+
+
+        <!-- AUTHENTICATION MESSAGE -->
+
+        <p id="authMessage" aria-live="polite"></p>
+
+    </div>
+
+</div>
+
+
+
+<!-- =====================================
+     2. MAIN DASHBOARD
+===================================== -->
+
+<div class="app-container" id="dashboardPage" style="display:none;">
+
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            <span class="logo-icon">D</span>
+
+            <h2>DevAssist <span>AI</span></h2>
+
+        </div>
+
+
+        <p class="menu-title">WORKSPACE</p>
+
+
+        <nav>
+
+            <button
+                class="nav-item active"
+                onclick="showPage('overview', this)"
+            >
+                Overview
+            </button>
+
+
+            <button
+                class="nav-item"
+                onclick="showPage('docs', this)"
+            >
+                Documentation AI
+            </button>
+
+
+            <button
+                class="nav-item"
+                onclick="showPage('review', this)"
+            >
+                Code Reviewer
+            </button>
+
+
+            <button
+                class="nav-item"
+                onclick="showPage('tests', this)"
+            >
+                Test Generator
+            </button>
+
+
+            <button
+                class="nav-item"
+                onclick="showPage('ats', this)"
+            >
+                Resume ATS Checker
+            </button>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+            <p>AI Powered Developer Workspace</p>
+        </div>
+
+    </aside>
+
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+
+        <!-- TOPBAR -->
+
+        <div class="topbar">
+
+            <div>
+                <h3>Dashboard Overview</h3>
+                <p>Welcome to DevAssist AI</p>
+            </div>
+
+            <button
+                class="logout-btn"
+                onclick="logout()"
+            >
+                Logout
+            </button>
+
+        </div>
+
+
+
+        <!-- =================================
+             OVERVIEW
+        ================================== -->
+
+        <section id="overview" class="page active">
+
+            <div class="welcome-section">
+
+                <p class="tagline">
+                    YOUR AI DEVELOPER WORKSPACE
+                </p>
+
+                <h1>
+                    Build Better Software
+                    <span>With AI.</span>
+                </h1>
+
+                <p>
+                    Simplify software development with intelligent
+                    documentation analysis, code reviews,
+                    test generation and resume analysis.
+                </p>
+
+            </div>
+
+
+            <div class="stats-container">
+
+                <div class="stat-card">
+                    <h2>04</h2>
+                    <p>AI Modules</p>
+                </div>
+
+                <div class="stat-card">
+                    <h2>AI</h2>
+                    <p>Powered Workspace</p>
+                </div>
+
+                <div class="stat-card">
+                    <h2>01</h2>
+                    <p>Integrated Platform</p>
+                </div>
+
+            </div>
+
+
+            <h2 class="section-title">
+                Explore Modules
+            </h2>
+
+
+            <div class="module-container">
+
+                <div class="module-card">
+                    <h3>Documentation Assistant</h3>
+
+                    <p>
+                        Upload technical documents and ask questions
+                        to understand their content.
+                    </p>
+
+                    <button onclick="showPage('docs')">
+                        Explore Module →
+                    </button>
+                </div>
+
+
+                <div class="module-card">
+                    <h3>AI Code Reviewer</h3>
+
+                    <p>
+                        Analyze source code to identify potential bugs,
+                        quality issues and improvements.
+                    </p>
+
+                    <button onclick="showPage('review')">
+                        Explore Module →
+                    </button>
+                </div>
+
+
+                <div class="module-card">
+                    <h3>Test Case Generator</h3>
+
+                    <p>
+                        Generate positive, negative and boundary
+                        test cases from code or descriptions.
+                    </p>
+
+                    <button onclick="showPage('tests')">
+                        Explore Module →
+                    </button>
+                </div>
+
+
+                <div class="module-card">
+                    <h3>Resume ATS Checker</h3>
+
+                    <p>
+                        Compare resumes with job descriptions
+                        and identify missing skills and keywords.
+                    </p>
+
+                    <button onclick="showPage('ats')">
+                        Explore Module →
+                    </button>
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================
+             DOCUMENTATION ASSISTANT
+        ================================== -->
+
+        <section id="docs" class="page">
+
+            <h1>Documentation Assistant</h1>
+
+            <p class="description">
+                Upload technical documents and ask questions.
+            </p>
+
+            <div class="tool-card">
+
+                <label>Upload Document</label>
+
+                <input
+                    type="file"
+                    id="documentFile"
+                    accept=".pdf,.docx,.txt"
+                >
+
+                <label>Ask Your Question</label>
+
+                <textarea
+                    id="documentQuestion"
+                    placeholder="Ask something about your document..."
+                ></textarea>
+
+                <button onclick="askDocument()">
+                    Analyze Document
+                </button>
+
+                <div id="documentResult" class="result"></div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================
+             AI CODE REVIEWER
+        ================================== -->
+<section id="review" class="page">
+
+    <h1>AI Code Reviewer</h1>
+
+    <p class="description">
+        Analyze your source code and identify improvements.
+    </p>
+
+    <div class="review-layout">
+
+        <!-- LEFT SIDE: CODE EDITOR -->
+        <div class="review-input-panel">
+
+            <h2>Enter Your Code</h2>
+
+            <label>Select Programming Language</label>
+
+            <select id="programmingLanguage">
+                <option value="Java">Java</option>
+                <option value="Python">Python</option>
+                <option value="JavaScript">JavaScript</option>
+                <option value="C">C</option>
+            </select>
+
+            <label>Paste Your Code</label>
+
+            <textarea
+                id="sourceCode"
+                class="code-input"
+                placeholder="Paste your source code here..."
+            ></textarea>
+
+            <button onclick="reviewCode()">
+                Review Code
+            </button>
+
+        </div>
+
+
+        <!-- RIGHT SIDE: AI OUTPUT -->
+        <div class="review-output-panel">
+
+            <h2>AI Code Review Results</h2>
+
+            <div id="codeResult" class="result">
+                <div class="empty-review">
+                    Your AI code review will appear here.
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+       
+
+
+
+        <!-- =================================
+             TEST CASE GENERATOR
+        ================================== -->
+
+        <section id="tests" class="page">
+
+            <h1>Test Case Generator</h1>
+
+            <p class="description">
+                Generate test scenarios for your application.
+            </p>
+
+            <div class="tool-card">
+
+                <label>Enter Function or Feature Description</label>
+
+                <textarea
+                    id="featureDescription"
+                    placeholder="Example: User login functionality with email and password..."
+                ></textarea>
+
+
+                <button onclick="generateTests()">
+                    Generate Test Cases
+                </button>
+
+                <div id="testResult" class="result"></div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================
+             RESUME ATS CHECKER
+        ================================== -->
+
+        <section id="ats" class="page">
+
+            <h1>Resume ATS Score Checker</h1>
+
+            <p class="description">
+                Analyze your resume against a job description.
+            </p>
+
+            <div class="tool-card">
+
+                <label>Upload Resume</label>
+
+                <input
+                    type="file"
+                    id="resumeFile"
+                    accept=".pdf,.docx,.txt"
+                >
+
+
+                <label>Paste Resume Text</label>
+
+                <textarea
+                    id="resumeText"
+                    placeholder="Paste your resume content here..."
+                ></textarea>
+
+
+                <label>Paste Job Description</label>
+
+                <textarea
+                    id="jobDescription"
+                    placeholder="Paste the complete job description here..."
+                ></textarea>
+
+
+                <button onclick="analyzeResume()">
+                    Analyze Resume
+                </button>
+
+                <div id="atsResult" class="result"></div>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+</div>
+
+
+
+<!-- =====================================
+     JAVASCRIPT FILES
+===================================== -->
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+<script src="script.js"></script>
+
+<script type="module" src="firebase-auth.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,1271 @@
+
+/* =========================================
+   DEVASSIST AI - COMPLETE RESPONSIVE STYLESHEET
+   Full Screen + Large Text + Two Column Reviewer
+========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* =========================================
+   1. GLOBAL RESET
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #7057e8;
+    --primary-dark: #5841ca;
+    --background: #f7f8fc;
+    --white: #ffffff;
+    --text: #1d2433;
+    --muted: #7b8497;
+    --border: #e8eaf1;
+}
+
+html {
+    font-size: 18px;
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    font-family: 'Inter', sans-serif;
+    background: var(--background);
+    color: var(--text);
+    overflow-x: hidden;
+}
+
+/* =========================================
+   2. LOGIN AND SIGNUP
+========================================= */
+
+#authPage {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    overflow-y: auto;
+    background: linear-gradient(135deg, #17132f, #33256b, #7057e8);
+}
+
+.auth-box {
+    width: 850px;
+    max-width: 95vw;
+    min-height: 600px;
+    padding: 60px 75px;
+    border-radius: 25px;
+    background: white;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+    text-align: center;
+}
+
+.auth-box .logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 35px;
+}
+
+.auth-box .logo h2 {
+    font-size: 32px;
+    font-weight: 800;
+}
+
+.auth-box .logo h2 span {
+    color: var(--primary);
+}
+
+.logo-icon {
+    width: 45px;
+    height: 45px;
+    background: var(--primary);
+    color: white;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 23px;
+    flex-shrink: 0;
+}
+
+.auth-box h1,
+#authTitle {
+    font-size: 42px;
+    margin-bottom: 18px;
+}
+
+.auth-box > p,
+#authSubtitle {
+    font-size: 20px;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.auth-box form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.auth-box input {
+    width: 100%;
+    height: 65px;
+    padding: 18px 22px;
+    font-size: 20px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    font-family: inherit;
+}
+
+.auth-box button {
+    width: 100%;
+    min-height: 65px;
+    padding: 18px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 21px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.auth-box button:hover {
+    background: var(--primary-dark);
+}
+
+#googleLoginBtn {
+    background: white !important;
+    color: var(--text) !important;
+    border: 1px solid var(--border) !important;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+}
+
+#googleLoginBtn img {
+    width: 25px;
+    height: 25px;
+}
+
+.auth-divider {
+    margin: 22px 0;
+    color: var(--muted);
+    font-size: 16px;
+}
+
+#authSwitch {
+    margin-top: 22px;
+    font-size: 19px;
+}
+
+#authSwitch a {
+    color: var(--primary);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+#authMessage {
+    margin-top: 18px;
+    font-size: 17px;
+}
+
+/* =========================================
+   3. DASHBOARD LAYOUT
+========================================= */
+
+.app-container {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    min-height: 100vh;
+}
+
+/* =========================================
+   4. SIDEBAR
+========================================= */
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
+
+    width: 290px;
+    min-width: 290px;
+    height: 100vh;
+
+    padding: 35px 22px;
+
+    background: white;
+    border-right: 1px solid var(--border);
+
+    display: flex;
+    flex-direction: column;
+
+    overflow-y: auto;
+}
+
+.sidebar .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 45px;
+}
+
+.sidebar .logo h2 {
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.sidebar .logo h2 span {
+    color: var(--primary);
+}
+
+.menu-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #a0a6b5;
+    letter-spacing: 1px;
+    margin-bottom: 18px;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.nav-item {
+    width: 100%;
+    min-height: 58px;
+    padding: 16px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: transparent;
+    text-align: left;
+    color: #737d91;
+
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.nav-item:hover,
+.nav-item.active {
+    background: #f0edff;
+    color: var(--primary);
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding: 20px;
+    background: #f5f2ff;
+    border-radius: 12px;
+    color: var(--primary);
+    font-size: 16px;
+    text-align: center;
+    font-weight: 600;
+}
+
+/* =========================================
+   5. MAIN CONTENT - FULL AVAILABLE WIDTH
+========================================= */
+
+.main-content {
+    margin-left: 290px;
+
+    width: calc(100% - 290px);
+    min-width: 0;
+    min-height: 100vh;
+
+    padding: 35px 40px;
+}
+
+/* =========================================
+   6. TOPBAR
+========================================= */
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+
+    padding-bottom: 25px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 35px;
+}
+
+.topbar h3 {
+    font-size: 27px;
+    font-weight: 700;
+}
+
+.topbar p {
+    color: var(--muted);
+    font-size: 18px;
+    margin-top: 7px;
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.user-profile span {
+    width: 45px;
+    height: 45px;
+    background: #eeeaff;
+    color: var(--primary);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 700;
+}
+
+.logout-btn {
+    background: var(--primary);
+    color: white;
+    padding: 14px 25px;
+    border: none;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.logout-btn:hover {
+    background: var(--primary-dark);
+}
+
+/* =========================================
+   7. PAGE NAVIGATION
+========================================= */
+
+#dashboardPage .page {
+    display: none;
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+}
+
+#dashboardPage .page.active {
+    display: block;
+}
+
+/* =========================================
+   8. OVERVIEW PAGE
+========================================= */
+
+.welcome-section {
+    width: 100%;
+    background: linear-gradient(120deg, #eeeaff, #f5f3ff);
+    padding: 40px;
+    border-radius: 18px;
+    margin-bottom: 30px;
+}
+
+.tagline {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    color: var(--primary);
+    margin-bottom: 18px;
+}
+
+.welcome-section h1 {
+    font-size: 43px;
+    font-weight: 800;
+    margin-bottom: 18px;
+    line-height: 1.3;
+}
+
+.welcome-section h1 span {
+    color: var(--primary);
+}
+
+.welcome-section p:last-child {
+    font-size: 20px;
+    color: var(--muted);
+    line-height: 1.8;
+    max-width: 950px;
+}
+
+/* STATISTICS */
+
+.stats-container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    margin-bottom: 38px;
+}
+
+.stat-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 28px;
+    transition: 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+}
+
+.stat-card h2 {
+    color: var(--primary);
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+.stat-card p {
+    color: var(--muted);
+    font-size: 19px;
+}
+
+/* MODULE CARDS */
+
+.section-title {
+    font-size: 30px;
+    margin-bottom: 22px;
+    font-weight: 700;
+}
+
+.module-container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.module-card {
+    background: white;
+    padding: 30px;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    transition: 0.3s;
+}
+
+.module-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+    border-color: #d9d1ff;
+}
+
+.module-card h3 {
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+.module-card p {
+    font-size: 18px;
+    color: var(--muted);
+    line-height: 1.8;
+    min-height: 65px;
+}
+
+.module-card button {
+    margin-top: 18px;
+    border: none;
+    background: none;
+    color: var(--primary);
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+/* =========================================
+   9. COMMON PAGE HEADINGS
+========================================= */
+
+.page > h1 {
+    font-size: 40px;
+    font-weight: 800;
+    margin-bottom: 14px;
+}
+
+.description {
+    color: var(--muted);
+    font-size: 20px;
+    line-height: 1.7;
+    margin-bottom: 28px;
+}
+
+/* =========================================
+   10. COMMON TOOL CARDS
+========================================= */
+
+.tool-card {
+    background: white;
+    padding: 32px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    width: 100%;
+    max-width: none;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.03);
+}
+
+.tool-card label {
+    display: block;
+    font-size: 20px;
+    font-weight: 700;
+    margin: 22px 0 12px;
+}
+
+/* INPUTS */
+
+input[type="file"],
+input[type="text"],
+input[type="email"],
+input[type="password"],
+select,
+textarea {
+    width: 100%;
+    padding: 17px;
+
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    background: white;
+    color: var(--text);
+
+    font-family: inherit;
+    font-size: 19px;
+
+    outline: none;
+    transition: 0.3s;
+}
+
+textarea {
+    min-height: 200px;
+    resize: vertical;
+    line-height: 1.7;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(112,87,232,0.08);
+}
+
+textarea::placeholder,
+input::placeholder {
+    color: #aab0bd;
+}
+
+/* BUTTONS */
+
+.tool-card button {
+    margin-top: 22px;
+    padding: 17px 28px;
+
+    background: var(--primary);
+    color: white;
+
+    border: none;
+    border-radius: 9px;
+
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 19px;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.tool-card button:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+/* RESULTS */
+
+.result {
+    margin-top: 25px;
+    padding: 25px;
+    border-radius: 10px;
+    background: #f5f3ff;
+    color: #5745c5;
+    font-size: 20px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.result:empty {
+    display: none;
+}
+
+/* =========================================
+   11. DOCUMENTATION ASSISTANT
+========================================= */
+
+#docs,
+#docs .tool-card {
+    width: 100%;
+    max-width: none;
+}
+
+#docs textarea {
+    min-height: 250px;
+}
+
+#documentResult {
+    width: 100%;
+    font-size: 20px;
+    line-height: 1.9;
+}
+
+/* =========================================
+   12. TEST CASE GENERATOR
+========================================= */
+
+#tests,
+#tests .tool-card {
+    width: 100%;
+    max-width: none;
+}
+
+#featureDescription {
+    min-height: 280px;
+}
+
+#testResult {
+    width: 100%;
+    font-size: 20px;
+    line-height: 1.9;
+}
+
+/* =========================================
+   13. AI CODE REVIEWER - TWO COLUMNS
+========================================= */
+
+#review {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+}
+
+/* LEFT INPUT + RIGHT OUTPUT */
+
+#review .review-layout {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 0.9fr)
+        minmax(0, 1.1fr);
+
+    gap: 24px;
+
+    width: 100%;
+    min-width: 0;
+    align-items: stretch;
+}
+
+/* PANELS */
+
+#review .review-input-panel,
+#review .review-output-panel {
+    width: 100%;
+    min-width: 0;
+
+    padding: 28px;
+
+    border-radius: 15px;
+    background: white;
+
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+/* PANEL HEADINGS */
+
+#review .review-input-panel h2,
+#review .review-output-panel h2 {
+    font-size: 27px;
+    margin-bottom: 22px;
+}
+
+/* LABELS */
+
+#review .review-input-panel label {
+    display: block;
+    font-size: 19px;
+    font-weight: 700;
+    margin: 20px 0 12px;
+}
+
+/* LANGUAGE DROPDOWN */
+
+#review #programmingLanguage {
+    width: 100%;
+    padding: 17px;
+    font-size: 19px;
+}
+
+/* CODE EDITOR */
+
+#review #sourceCode {
+    width: 100%;
+    height: 620px;
+    min-height: 450px;
+
+    padding: 20px;
+
+    font-size: 19px;
+    line-height: 1.8;
+    font-family: Consolas, monospace;
+
+    background: #171c2b;
+    color: white;
+
+    resize: vertical;
+    border-radius: 10px;
+}
+
+/* REVIEW BUTTON */
+
+#review .review-input-panel button {
+    width: 100%;
+    margin-top: 20px;
+    padding: 19px;
+
+    font-family: inherit;
+    font-size: 20px;
+    font-weight: 700;
+
+    background: var(--primary);
+    color: white;
+
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+#review .review-input-panel button:hover {
+    background: var(--primary-dark);
+}
+
+/* AI OUTPUT */
+
+#review #codeResult {
+    width: 100%;
+    min-width: 0;
+
+    min-height: 680px;
+    max-height: 1100px;
+
+    overflow-y: auto;
+    overflow-x: auto;
+
+    padding: 25px;
+    margin-top: 0;
+
+    box-sizing: border-box;
+
+    background: #ffffff;
+    color: #202938;
+
+    border: 1px solid #dce3ed;
+    border-radius: 12px;
+
+    font-size: 19px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+/* OUTPUT HEADINGS */
+
+#review #codeResult h1 {
+    font-size: 31px;
+    margin: 22px 0;
+    color: #172554;
+}
+
+#review #codeResult h2 {
+    font-size: 27px;
+    margin: 28px 0 15px;
+    padding-bottom: 10px;
+    color: #1d4ed8;
+    border-bottom: 2px solid #dbeafe;
+}
+
+#review #codeResult h3 {
+    font-size: 23px;
+    margin: 22px 0 12px;
+    color: #334155;
+}
+
+/* OUTPUT TEXT */
+
+#review #codeResult p,
+#review #codeResult li,
+#review #codeResult strong,
+#review #codeResult blockquote {
+    font-size: 19px;
+    line-height: 1.8;
+}
+
+#review #codeResult ul,
+#review #codeResult ol {
+    padding-left: 28px;
+    margin: 15px 0;
+}
+
+#review #codeResult li {
+    margin-bottom: 12px;
+}
+
+/* OUTPUT CODE BLOCKS */
+
+#review #codeResult pre {
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 10px;
+
+    background: #111827;
+    color: white;
+
+    font-size: 16px;
+    line-height: 1.7;
+
+    overflow-x: auto;
+}
+
+#review #codeResult pre code {
+    font-size: 16px;
+}
+
+#review #codeResult code {
+    overflow-wrap: anywhere;
+}
+
+/* EMPTY OUTPUT */
+
+#review .empty-review {
+    font-size: 19px;
+    color: #777;
+    padding: 20px 0;
+}
+
+/* =========================================
+   14. ATS RESUME CHECKER
+========================================= */
+
+#ats {
+    width: 100%;
+    max-width: none;
+}
+
+#ats .tool-card {
+    width: 100%;
+    max-width: none;
+}
+
+#ats input,
+#ats textarea {
+    width: 100%;
+    padding: 19px;
+    font-size: 19px;
+}
+
+#ats textarea {
+    min-height: 250px;
+}
+
+#ats button {
+    padding: 18px 30px;
+    font-size: 20px;
+    min-height: 60px;
+}
+
+/* ATS REPORT */
+
+#atsResult {
+    width: 100%;
+    max-width: none;
+    margin-top: 28px;
+    font-size: 20px;
+    line-height: 1.8;
+}
+
+.ats-report {
+    background: white;
+    padding: 30px;
+    border-radius: 18px;
+    width: 100%;
+    color: #25233a;
+}
+
+.ats-report h2 {
+    font-size: 34px;
+    margin-bottom: 12px;
+}
+
+.ats-subtitle {
+    font-size: 19px;
+    color: #666;
+    margin-bottom: 25px;
+}
+
+.ats-score-card {
+    background: #f4f0ff;
+    padding: 28px;
+    border-radius: 16px;
+    margin-bottom: 25px;
+}
+
+.ats-label {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.ats-score {
+    font-size: 58px;
+    font-weight: 800;
+    color: #7048e8;
+    margin: 8px 0;
+}
+
+.ats-note {
+    font-size: 17px;
+    color: #666;
+}
+
+.ats-progress {
+    height: 16px;
+    background: #ddd5f5;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 18px;
+}
+
+.ats-progress-fill {
+    height: 100%;
+    background: #7048e8;
+    border-radius: 20px;
+}
+
+.ats-status {
+    font-size: 19px;
+    font-weight: 700;
+    margin-top: 15px;
+}
+
+.ats-section {
+    background: #faf9ff;
+    padding: 25px;
+    border-radius: 15px;
+    margin: 20px 0;
+}
+
+.ats-section h3 {
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.ats-section p,
+.ats-section li {
+    font-size: 19px;
+    line-height: 1.8;
+}
+
+.ats-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.ats-tag {
+    padding: 11px 16px;
+    border-radius: 9px;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.ats-tag.matched {
+    background: #dff7e8;
+    color: #176b38;
+}
+
+.ats-tag.missing {
+    background: #ffe5e5;
+    color: #a32929;
+}
+
+.ats-suggestions {
+    background: #fff8e8;
+}
+
+.ats-suggestions li {
+    margin-bottom: 12px;
+}
+
+.ats-disclaimer {
+    background: #f1f1f5;
+    padding: 18px;
+    border-radius: 10px;
+    color: #555;
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+/* ATS KEYWORD SELECTION */
+
+.ats-keyword-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+    margin: 22px 0;
+}
+
+.ats-select-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+
+    background: #f1efff;
+    border: 1px solid #ded8ff;
+    border-radius: 10px;
+
+    font-size: 17px;
+    cursor: pointer;
+}
+
+.ats-select-item input {
+    width: 21px;
+    height: 21px;
+    accent-color: #7048e8;
+}
+
+#updatedResume {
+    width: 100%;
+    min-height: 320px;
+    padding: 20px;
+    margin: 15px 0;
+
+    font-size: 19px;
+    line-height: 1.8;
+
+    border: 2px solid #ded8ff;
+    border-radius: 12px;
+    resize: vertical;
+}
+
+#addKeywordsBtn,
+#downloadResumeBtn {
+    padding: 17px 24px;
+    margin: 12px 10px 12px 0;
+
+    background: #7048e8;
+    color: white;
+
+    border: none;
+    border-radius: 10px;
+
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#addKeywordsBtn:hover,
+#downloadResumeBtn:hover {
+    background: #5933c7;
+}
+
+/* =========================================
+   15. TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .sidebar {
+        width: 250px;
+        min-width: 250px;
+    }
+
+    .main-content {
+        margin-left: 250px;
+        width: calc(100% - 250px);
+        padding: 28px;
+    }
+
+    #review .review-layout {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    #review .review-input-panel,
+    #review .review-output-panel {
+        padding: 18px;
+    }
+
+    #review #sourceCode {
+        height: 500px;
+    }
+
+    #review #codeResult {
+        min-height: 550px;
+    }
+
+    .ats-keyword-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* =========================================
+   16. SMALL SCREEN RESPONSIVE
+========================================= */
+
+@media (max-width: 750px) {
+
+    #authPage {
+        padding: 15px;
+    }
+
+    .auth-box {
+        width: 100%;
+        min-height: auto;
+        padding: 35px 22px;
+    }
+
+    .auth-box h1,
+    #authTitle {
+        font-size: 32px;
+    }
+
+    .auth-box input {
+        height: 58px;
+        font-size: 17px;
+    }
+
+    .app-container {
+        display: block;
+    }
+
+    .sidebar {
+        position: relative;
+        width: 100%;
+        min-width: 0;
+        height: auto;
+        padding: 20px;
+    }
+
+    .sidebar .logo {
+        margin-bottom: 20px;
+    }
+
+    .sidebar nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .sidebar-bottom {
+        margin-top: 20px;
+    }
+
+    .main-content {
+        margin-left: 0;
+        width: 100%;
+        padding: 20px;
+    }
+
+    .topbar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .stats-container,
+    .module-container {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome-section {
+        padding: 25px;
+    }
+
+    .welcome-section h1 {
+        font-size: 31px;
+    }
+
+    .page > h1 {
+        font-size: 30px;
+    }
+
+    .tool-card {
+        padding: 20px;
+    }
+
+    #review .review-layout {
+        grid-template-columns: 1fr;
+    }
+
+    #review #sourceCode {
+        height: 400px;
+        min-height: 300px;
+        font-size: 17px;
+    }
+
+    #review #codeResult {
+        min-height: 400px;
+        max-height: 800px;
+        font-size: 18px;
+        padding: 18px;
+    }
+
+    #review #codeResult p,
+    #review #codeResult li {
+        font-size: 18px;
+    }
+
+    #review #codeResult h1 {
+        font-size: 28px;
+    }
+
+    #review #codeResult h2 {
+        font-size: 23px;
+    }
+
+    #review #codeResult h3 {
+        font-size: 21px;
+    }
+
+    .ats-keyword-list {
+        grid-template-columns: 1fr;
+    }
+
+    .ats-report {
+        padding: 18px;
+    }
+
+    .ats-score {
+        font-size: 45px;
+    }
+}
